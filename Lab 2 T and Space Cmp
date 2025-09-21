@@ -1,0 +1,333 @@
+// Program 1 – Sum of Array Elements (Iterative and Recursive)
+// Code A (Iterative):
+#include <stdio.h>
+int main() {
+    int sales[] = {120, 340, 560, 230, 410};
+    int n = sizeof(sales) / sizeof(sales[0]);
+    int sum = 0;
+    for (int i = 0; i < n; i++) {
+        sum += sales[i];
+    }
+    printf("Total Sales = %d\\n", sum);
+    return 0;
+}
+// Code B (Recursive):
+#include <stdio.h>
+int sumArray(int arr[], int n) {
+    if (n == 0) return 0;
+    return arr[n-1] + sumArray(arr, n-1);
+}
+int main() {
+    int sales[] = {120, 340, 560, 230, 410};
+    int n = sizeof(sales) / sizeof(sales[0]);
+    int total = sumArray(sales, n);
+    printf("Total Sales = %d\\n", total);
+    return 0;
+}
+
+
+
+// Program 2 – Finding Maximum in an Array (Linear vs Sorting)
+// Code A (Linear Scan):
+#include <stdio.h>
+int findMax(int arr[], int n) {
+    int max = arr[0];
+    for (int i = 1; i < n; i++) {
+        if (arr[i] > max) max = arr[i];
+    }
+    return max;
+}
+int main() {
+    int temps[] = {23, 27, 21, 30, 25, 28, 26};
+    int n = sizeof(temps) / sizeof(temps[0]);
+    printf("Highest Temperature = %d\\n", findMax(temps, n));
+    return 0;
+}
+// Code B (Insertion Sort then Pick Last):
+#include <stdio.h>
+int main() {
+    int temps[] = {23, 29, 21, 25, 30, 27, 24};
+    int n = sizeof(temps) / sizeof(temps[0]);
+    for (int i = 1; i < n; i++) {
+        int key = temps[i];
+        int j = i - 1;
+        while (j >= 0 && temps[j] > key) {
+            temps[j+1] = temps[j];
+            j--;
+        }
+        temps[j+1] = key;
+    }
+    printf("Highest Temperature = %d\\n", temps[n-1]);
+    return 0;
+}
+
+
+// Program 3 – Reverse a String (In-place vs New String)
+// Code A (In-place Two Pointers):
+#include <stdio.h>
+#include <string.h>
+void reverse(char *str) {
+    int left = 0, right = strlen(str) - 1;
+    while (left < right) {
+        char tmp = str[left];
+        str[left] = str[right];
+        str[right] = tmp;
+        left++;
+        right--;
+    }
+}
+int main() {
+    char name[100];
+    printf("Enter a word: ");
+    scanf("%99s", name);
+    reverse(name);
+    printf("Reversed = %s\\n", name);
+    return 0;
+}
+// Code B (Create Reversed Copy):
+#include <stdio.h>
+#include <string.h>
+void reverseCopy(const char *in, char *out) {
+    int len = strlen(in);
+    for (int i = 0; i < len; i++) out[i] = in[len-1-i];
+    out[len] = '\\0';
+}
+int main() {
+    char text[] = "ADSA LAB";
+    char rev[50];
+    reverseCopy(text, rev);
+    printf("Original: %s\\nReversed: %s\\n", text, rev);
+    return 0;
+}
+
+
+// Program 4 – Check Even or Odd (Modulo vs Bitwise AND)
+// Code A (Modulo):
+#include <stdio.h>
+int main() {
+    int arr[] = {10, 23, 45, 66, 77, 88};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    for (int i = 0; i < n; i++) {
+        if (arr[i] % 2 == 0) printf("%d is Even\\n", arr[i]);
+        else printf("%d is Odd\\n", arr[i]);
+    }
+    return 0;
+}
+// Code B (Bitwise AND):
+#include <stdio.h>
+int main() {
+    int arr[] = {10, 23, 45, 66, 77, 88};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    for (int i = 0; i < n; i++) {
+        if (arr[i] & 1) printf("%d is Odd\\n", arr[i]);
+        else printf("%d is Even\\n", arr[i]);
+    }
+    return 0;
+}
+
+
+// Program 5 – Factorial (Iterative vs Recursive)
+// Code A (Iterative):
+#include <stdio.h>
+int factorial(int n) {
+    int result = 1;
+    for (int i = 2; i <= n; i++) result *= i;
+    return result;
+}
+int main() {
+    int n;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    if (n < 0) printf("Not defined for negatives\\n");
+    else printf("Factorial of %d = %d\\n", n, factorial(n));
+    return 0;
+}
+// Code B (Recursive):
+#include <stdio.h>
+int factorial(int n) {
+    if (n <= 1) return 1;
+    return n * factorial(n-1);
+}
+int main() {
+    int n;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    if (n < 0) printf("Not defined for negatives\\n");
+    else printf("Factorial of %d = %d\\n", n, factorial(n));
+    return 0;
+}
+
+
+// Program 6 – Linear Search (Basic vs Sentinel)
+// Code A (Basic Linear Search):
+#include <stdio.h>
+int linearSearch(int arr[], int n, int key) {
+    for (int i = 0; i < n; i++) if (arr[i] == key) return i;
+    return -1;
+}
+int main() {
+    int ids[] = {101, 205, 309, 412, 523};
+    int n = sizeof(ids) / sizeof(ids[0]);
+    int key = 309;
+    int pos = linearSearch(ids, n, key);
+    if (pos != -1) printf("Found at index %d\\n", pos);
+    else printf("Not found\\n");
+    return 0;
+}
+// Code B (Sentinel Search):
+#include <stdio.h>
+int sentinelSearch(int arr[], int n, int key) {
+    int last = arr[n-1];
+    arr[n-1] = key;
+    int i = 0;
+    while (arr[i] != key) i++;
+    arr[n-1] = last;
+    if (i < n-1 || arr[n-1] == key) return i;
+    return -1;
+}
+int main() {
+    int arr[] = {101, 203, 305, 407, 509};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    int key = 305;
+    int pos = sentinelSearch(arr, n, key);
+    if (pos != -1) printf("Found at index %d\\n", pos);
+    else printf("Not found\\n");
+    return 0;
+}
+
+
+// Program 7 – Print First n Natural Numbers (Loop vs Recursion)
+// Code A (For Loop):
+#include <stdio.h>
+int main() {
+    int n;
+    printf("Enter n: ");
+    scanf("%d", &n);
+    for (int i = 1; i <= n; i++) printf("%d ", i);
+    printf("\\n");
+    return 0;
+}
+// Code B (Recursion):
+#include <stdio.h>
+void printNums(int n) {
+    if (n == 0) return;
+    printNums(n-1);
+    printf("%d ", n);
+}
+int main() {
+    int n;
+    printf("Enter n: ");
+    scanf("%d", &n);
+    printNums(n);
+    printf("\\n");
+    return 0;
+}
+
+
+// Program 8 – Count Vowels in a String (Traversal vs Lookup)
+// Code A (Traversal with tolower):
+#include <stdio.h>
+#include <ctype.h>
+int countVowels(const char *s) {
+    int count = 0;
+    while (*s) {
+        char c = tolower((unsigned char)*s);
+        if (c=='a'||c=='e'||c=='i'||c=='o'||c=='u') count++;
+        s++;
+    }
+    return count;
+}
+int main() {
+    char text[200];
+    printf("Enter a string: ");
+    fgets(text, sizeof(text), stdin);
+    printf("Vowel Count = %d\\n", countVowels(text));
+    return 0;
+}
+// Code B (Lookup Table):
+#include <stdio.h>
+#include <string.h>
+int countV(const char *s) {
+    const unsigned char isVowel[256] = {
+        ['a']=1,['e']=1,['i']=1,['o']=1,['u']=1,
+        ['A']=1,['E']=1,['I']=1,['O']=1,['U']=1
+    };
+    int count = 0;
+    while (*s) { if (isVowel[(unsigned char)*s]) count++; s++; }
+    return count;
+}
+int main() {
+    char line[200];
+    printf("Enter a string: ");
+    fgets(line, sizeof(line), stdin);
+    line[strcspn(line, "\\n")] = 0;
+    printf("Vowel Count = %d\\n", countV(line));
+    return 0;
+}
+
+
+// Program 9 – Swap Two Numbers Without Temp (Arithmetic vs XOR)
+// Code A (Arithmetic):
+#include <stdio.h>
+int main() {
+    int a, b;
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+    a = a + b;
+    b = a - b;
+    a = a - b;
+    printf("After swap: a = %d, b = %d\\n", a, b);
+    return 0;
+}
+// Code B (XOR):
+#include <stdio.h>
+int main() {
+    int a, b;
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+    a = a ^ b;
+    b = a ^ b;
+    a = a ^ b;
+    printf("After swap: a = %d, b = %d\\n", a, b);
+    return 0;
+}
+
+
+// Program 10 – Palindrome Number (String vs Math)
+// Code A (String Method):
+#include <stdio.h>
+#include <string.h>
+int isPalStr(int num) {
+    char s[20];
+    sprintf(s, "%d", num);
+    int l = 0, r = strlen(s) - 1;
+    while (l < r) {
+        if (s[l] != s[r]) return 0;
+        l++; r--;
+    }
+    return 1;
+}
+int main() {
+    int n;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    if (isPalStr(n)) printf("%d is a Palindrome\\n", n);
+    else printf("%d is not a Palindrome\\n", n);
+    return 0;
+}
+// Code B (Mathematical Reverse):
+#include <stdio.h>
+int isPal(int n) {
+    if (n < 0) return 0;
+    int orig = n, rev = 0;
+    while (n != 0) { rev = rev*10 + n%10; n /= 10; }
+    return orig == rev;
+}
+int main() {
+    int x;
+    printf("Enter a number: ");
+    scanf("%d", &x);
+    if (isPal(x)) printf("%d is a Palindrome\\n", x);
+    else printf("%d is not a Palindrome\\n", x);
+    return 0;
+}
